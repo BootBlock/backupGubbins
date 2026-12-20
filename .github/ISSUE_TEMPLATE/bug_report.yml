@@ -1,0 +1,79 @@
+name: Report a problem
+description: Report something that backupGubbins does wrong.
+labels: ['type: bug', 'status: triage']
+body:
+  - type: markdown
+    attributes:
+      value: |
+        **Remove personal information before you paste anything.** An issue is public and permanent.
+        Replace paths such as `C:\Users\yourname\...` with `C:\Users\<user>\...`. Remove server
+        names, account names, addresses, passwords and keys. Check screenshots for the same.
+
+        If a backup or a restore lost or damaged data, say so in the first line.
+  - type: textarea
+    id: what-happened
+    attributes:
+      label: What happened
+      description: What backupGubbins did, and what you expected.
+      placeholder: When I..., I expected..., but...
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+      description: The exact steps that cause the problem.
+      placeholder: |
+        1. Open...
+        2. Select...
+        3. See...
+    validations:
+      required: true
+  - type: dropdown
+    id: area
+    attributes:
+      label: Where it happened
+      multiple: true
+      options:
+        - A backup run
+        - A restore
+        - A simulated run or Results
+        - Profiles or plans
+        - Software (application settings and saved games)
+        - An endpoint (drive, share, server, cloud, tape)
+        - Schedules
+        - The window, tray or menus
+        - The command line (bgub)
+        - Installing or updating
+        - Licence or editions
+        - Something else
+    validations:
+      required: true
+  - type: dropdown
+    id: edition
+    attributes:
+      label: Edition
+      options:
+        - Free
+        - Professional
+        - Enterprise
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: backupGubbins version
+      description: From Help, About, or from `bgub version`.
+    validations:
+      required: true
+  - type: input
+    id: windows
+    attributes:
+      label: Windows version
+      placeholder: Windows 11 24H2
+  - type: textarea
+    id: log
+    attributes:
+      label: Log or diagnostic text
+      description: Optional. Paste the part of the run's log that shows the problem, with personal information removed.
+      render: text

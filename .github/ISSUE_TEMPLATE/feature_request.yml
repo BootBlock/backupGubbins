@@ -1,0 +1,40 @@
+name: Ask for a feature
+description: Ask for something that backupGubbins does not do, or could do better.
+labels: ['type: feature', 'status: triage']
+body:
+  - type: markdown
+    attributes:
+      value: |
+        **Remove personal information before you post.** An issue is public and permanent.
+
+        One request for each issue. Search the open issues first: add to an existing request if
+        one covers yours.
+  - type: textarea
+    id: need
+    attributes:
+      label: What you want to do
+      description: The task you cannot do now, or the task that is hard. Describe the need before the solution.
+      placeholder: I want to..., so that...
+    validations:
+      required: true
+  - type: textarea
+    id: idea
+    attributes:
+      label: How it could work
+      description: Optional. Your idea of how backupGubbins could do it.
+  - type: textarea
+    id: now
+    attributes:
+      label: What you do now
+      description: Optional. How you manage without it, and with which other tool.
+  - type: dropdown
+    id: edition
+    attributes:
+      label: Edition you use
+      options:
+        - Free
+        - Professional
+        - Enterprise
+        - I do not use backupGubbins yet
+    validations:
+      required: true
